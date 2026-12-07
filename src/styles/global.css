@@ -5,35 +5,39 @@
    ============================================================ */
 
 :root {
-	/* ---------- Paleta corporativa (azules) ---------- */
-	--color-cyan: #42a8dc;
-	--color-blue: #3f90ce;
-	--color-blue-violet: #4564ad;
+	/* ---------- Paleta navideña (pino, rojo cálido y oro) ---------- */
+	--color-pine: #14503c;
+	--color-pine-deep: #0b3328;
+	--color-red: #9c3934;
+	--color-gold: #c9a227;
+	--color-gold-strong: #a98218;
 
-	/* Gradiente corporativo: cyan → blue → blue-violet */
-	--gradient-brand: linear-gradient(
-		120deg,
-		var(--color-cyan),
-		var(--color-blue) 55%,
-		var(--color-blue-violet)
-	);
+	/* Alias de compatibilidad con los nombres corporativos existentes */
+	--color-cyan: var(--color-gold-strong);
+	--color-blue: var(--color-red);
+	--color-blue-violet: var(--color-pine);
+
+	/* Gradiente corporativo: verdes de pino */
+	--gradient-brand: linear-gradient(120deg, #1f7a58, #176348 55%, #0e4433);
 
 	/* ---------- Fondos ---------- */
-	--color-white: #ffffff;
-	--color-bg: #f7f9fb; /* Gris muy claro para alternar secciones */
-	--color-bg-soft: #eaf1f8; /* Fondo suave para badges/chips */
+	--color-white: #fffdf8;
+	--color-bg: #f6f2e9; /* Crema suave para alternar secciones */
+	--color-bg-soft: #e6ede5; /* Verde claro para badges/chips */
 
 	/* ---------- Texto ---------- */
-	--color-text: #1a1a1a; /* Casi negro: mejor lectura */
-	--color-text-soft: #5b6b7b; /* Gris azulado para párrafos */
+	--color-text: #1c221d; /* Casi negro verdoso: mejor lectura */
+	--color-text-soft: #58655b; /* Verde grisáceo para párrafos */
 
 	/* ---------- Bordes y sombras ---------- */
+	--color-border: rgba(20, 80, 60, 0.14);
+	--color-border-soft: rgba(20, 80, 60, 0.09);
 	--radius-sm: 10px;
 	--radius-md: 16px;
 	--radius-lg: 24px;
-	--shadow-sm: 0 2px 10px rgba(31, 60, 100, 0.06);
-	--shadow-md: 0 12px 32px rgba(31, 60, 100, 0.1);
-	--shadow-lg: 0 24px 56px rgba(31, 60, 100, 0.16);
+	--shadow-sm: 0 2px 10px rgba(13, 60, 43, 0.06);
+	--shadow-md: 0 12px 32px rgba(13, 60, 43, 0.1);
+	--shadow-lg: 0 24px 56px rgba(13, 60, 43, 0.16);
 
 	/* ---------- Tipografía ---------- */
 	--font-heading: 'Poppins', system-ui, sans-serif;
@@ -90,7 +94,7 @@ ul {
 	padding: 0;
 }
 
-/* Títulos en azul corporativo */
+/* Títulos en verde pino */
 h1,
 h2,
 h3,
@@ -113,8 +117,8 @@ p {
 }
 
 ::selection {
-	background: var(--color-cyan);
-	color: #fff;
+	background: var(--color-gold);
+	color: var(--color-pine-deep);
 }
 
 /* Bloqueo del scroll cuando el menú móvil está abierto */
@@ -153,7 +157,7 @@ body.no-scroll {
 	padding: 0.35rem 1rem;
 	border-radius: 999px;
 	background: var(--color-bg-soft);
-	color: var(--color-blue-violet);
+	color: var(--color-red);
 	font-size: 0.8rem;
 	font-weight: 600;
 	letter-spacing: 0.08em;
@@ -161,7 +165,7 @@ body.no-scroll {
 	margin-bottom: 1rem;
 }
 
-/* Títulos de sección con gradiente azul */
+/* Títulos de sección con gradiente verde */
 .section__title {
 	font-size: clamp(1.9rem, 4vw, 2.6rem);
 	font-weight: 700;
@@ -204,19 +208,19 @@ body.no-scroll {
 		color var(--speed) var(--ease);
 }
 
-/* CTA principal: gradiente animado cyan → blue-violet al hacer hover */
+/* CTA principal: gradiente de verdes animado al hacer hover */
 .btn--primary {
 	color: #fff;
 	background-image: var(--gradient-brand);
 	background-size: 180% 180%;
 	background-position: 0% 50%;
-	box-shadow: 0 8px 20px rgba(63, 144, 206, 0.35);
+	box-shadow: 0 8px 20px rgba(20, 80, 60, 0.32);
 }
 
 .btn--primary:hover {
 	background-position: 100% 50%;
 	transform: translateY(-2px);
-	box-shadow: 0 14px 30px rgba(69, 100, 173, 0.4);
+	box-shadow: 0 14px 30px rgba(20, 80, 60, 0.38);
 	color: #fff;
 }
 
@@ -224,7 +228,7 @@ body.no-scroll {
 .btn--ghost {
 	background: var(--color-white);
 	color: var(--color-blue-violet);
-	border-color: rgba(69, 100, 173, 0.35);
+	border-color: rgba(20, 80, 60, 0.35);
 }
 
 .btn--ghost:hover {

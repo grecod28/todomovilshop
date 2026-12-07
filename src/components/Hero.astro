@@ -3,13 +3,37 @@
 // Hero principal: titular, subtítulo, CTAs e ilustración
 // SVG de un smartphone con gradiente corporativo.
 // ============================================================
+
+// Copos decorativos: posición, tamaño, ritmo y tono.
+const snowflakes = [
+	{ x: '5%', size: '10px', duration: '18s', delay: '-6s', drift: '20px', opacity: '.38', tone: 'gold' },
+	{ x: '13%', size: '16px', duration: '22s', delay: '-14s', drift: '-30px', opacity: '.24', tone: 'pine' },
+	{ x: '21%', size: '8px', duration: '14s', delay: '-3s', drift: '18px', opacity: '.45', tone: 'gold' },
+	{ x: '32%', size: '13px', duration: '20s', delay: '-11s', drift: '-22px', opacity: '.3', tone: 'sage' },
+	{ x: '42%', size: '9px', duration: '16s', delay: '-8s', drift: '28px', opacity: '.35', tone: 'gold' },
+	{ x: '52%', size: '18px', duration: '24s', delay: '-18s', drift: '-18px', opacity: '.2', tone: 'pine' },
+	{ x: '61%', size: '11px', duration: '17s', delay: '-5s', drift: '24px', opacity: '.4', tone: 'gold' },
+	{ x: '70%', size: '8px', duration: '13s', delay: '-2s', drift: '-16px', opacity: '.5', tone: 'sage' },
+	{ x: '78%', size: '14px', duration: '21s', delay: '-13s', drift: '20px', opacity: '.3', tone: 'gold' },
+	{ x: '86%', size: '10px', duration: '15s', delay: '-7s', drift: '-26px', opacity: '.38', tone: 'pine' },
+	{ x: '93%', size: '7px', duration: '12s', delay: '-1s', drift: '14px', opacity: '.45', tone: 'gold' },
+	{ x: '97%', size: '12px', duration: '19s', delay: '-10s', drift: '-20px', opacity: '.28', tone: 'sage' },
+];
 ---
 
 <section class="hero" id="inicio">
-	<!-- Decoración de fondo: círculos degradados -->
+	<!-- Decoración de fondo: círculos degradados y nieve -->
 	<div class="hero__bg" aria-hidden="true">
 		<span class="hero__blob hero__blob--1"></span>
 		<span class="hero__blob hero__blob--2"></span>
+		<div class="hero__snow">
+			{snowflakes.map((flake) => (
+				<span
+					class={`hero__snowflake hero__snowflake--${flake.tone}`}
+					style={`--x:${flake.x};--size:${flake.size};--duration:${flake.duration};--delay:${flake.delay};--drift:${flake.drift};--opacity:${flake.opacity};`}
+				></span>
+			))}
+		</div>
 	</div>
 
 	<div class="container hero__grid">
@@ -68,9 +92,9 @@
 			<svg class="hero__phone" viewBox="0 0 420 520" role="img" aria-label="Ilustración de un teléfono móvil con la marca TodoMóvilShop">
 				<defs>
 					<linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
-						<stop offset="0" stop-color="#42A8DC"></stop>
-						<stop offset="0.55" stop-color="#3F90CE"></stop>
-						<stop offset="1" stop-color="#4564AD"></stop>
+						<stop offset="0" stop-color="#1F7A58"></stop>
+						<stop offset="0.55" stop-color="#176348"></stop>
+						<stop offset="1" stop-color="#0E4433"></stop>
 					</linearGradient>
 					<linearGradient id="tileGrad" x1="0" y1="0" x2="0" y2="1">
 						<stop offset="0" stop-color="#ffffff" stop-opacity="0.95"></stop>
@@ -96,19 +120,19 @@
 				<rect x="130" y="146" width="76" height="76" rx="18" fill="url(#tileGrad)"></rect>
 				<rect x="216" y="146" width="76" height="76" rx="18" fill="url(#tileGrad)"></rect>
 				<!-- Icono teléfono -->
-				<path d="M150 184h36M154 170h5" stroke="#3F90CE" stroke-width="3" stroke-linecap="round"></path>
+				<path d="M150 184h36M154 170h5" stroke="#9C3934" stroke-width="3" stroke-linecap="round"></path>
 				<!-- Icono carrito -->
-				<circle cx="240" cy="180" r="7" fill="none" stroke="#4564AD" stroke-width="3"></circle>
-				<path d="M244 186l9-2 6 12h-19z" stroke="#4564AD" stroke-width="3" stroke-linejoin="round"></path>
+				<circle cx="240" cy="180" r="7" fill="none" stroke="#14503C" stroke-width="3"></circle>
+				<path d="M244 186l9-2 6 12h-19z" stroke="#14503C" stroke-width="3" stroke-linejoin="round"></path>
 
 				<!-- Tarjetas de app (fila 2) -->
 				<rect x="130" y="232" width="76" height="76" rx="18" fill="url(#tileGrad)"></rect>
 				<rect x="216" y="232" width="76" height="76" rx="18" fill="url(#tileGrad)"></rect>
 				<!-- Icono llave inglesa -->
-				<path d="M158 264l6 6 8-8a9 9 0 1 1 7 3l-6 6-4-3z" stroke="#42A8DC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+				<path d="M158 264l6 6 8-8a9 9 0 1 1 7 3l-6 6-4-3z" stroke="#A98218" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 				<!-- Icono etiqueta precio -->
-				<path d="M244 256l16 16-16 16" stroke="#3F90CE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
-				<circle cx="256" cy="272" r="3.5" fill="#3F90CE"></circle>
+				<path d="M244 256l16 16-16 16" stroke="#9C3934" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+				<circle cx="256" cy="272" r="3.5" fill="#9C3934"></circle>
 
 				<!-- Tarjeta destacada: logo T -->
 				<rect x="130" y="318" width="162" height="104" rx="20" fill="#ffffff" opacity="0.18"></rect>
@@ -148,8 +172,8 @@
 		inset: 0;
 		z-index: -1;
 		background:
-			radial-gradient(600px 400px at 85% 10%, rgba(66, 168, 220, 0.14), transparent 70%),
-			radial-gradient(500px 380px at 5% 90%, rgba(69, 100, 173, 0.12), transparent 70%);
+			radial-gradient(600px 400px at 85% 10%, rgba(201, 162, 39, 0.12), transparent 70%),
+			radial-gradient(500px 380px at 5% 90%, rgba(20, 80, 60, 0.11), transparent 70%);
 	}
 
 	.hero__blob {
@@ -162,7 +186,7 @@
 	.hero__blob--1 {
 		width: 380px;
 		height: 380px;
-		background: var(--color-cyan);
+		background: var(--color-gold);
 		top: -140px;
 		right: -100px;
 	}
@@ -170,9 +194,63 @@
 	.hero__blob--2 {
 		width: 320px;
 		height: 320px;
-		background: var(--color-blue-violet);
+		background: var(--color-pine);
 		bottom: -140px;
 		left: -120px;
+	}
+
+	/* ---------- Nieve decorativa ---------- */
+	.hero__snow {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.hero__snowflake {
+		position: absolute;
+		top: -20px;
+		left: var(--x);
+		width: var(--size);
+		height: var(--size);
+		background: var(--snow-color);
+		opacity: var(--opacity);
+		-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17'/%3E%3Cpath d='M9 4l3 2 3-2M9 20l3-2 3 2M5 9.5 8.5 11 8 7.5M19 14.5 15.5 13l.5 3.5M19 9.5 15.5 11l.5-3.5M5 14.5 8.5 13 8 16.5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17'/%3E%3Cpath d='M9 4l3 2 3-2M9 20l3-2 3 2M5 9.5 8.5 11 8 7.5M19 14.5 15.5 13l.5 3.5M19 9.5 15.5 11l.5-3.5M5 14.5 8.5 13 8 16.5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		animation: hero-snowfall var(--duration) linear infinite;
+		animation-delay: var(--delay);
+		will-change: transform;
+	}
+
+	.hero__snowflake--gold {
+		--snow-color: var(--color-gold);
+	}
+
+	.hero__snowflake--pine {
+		--snow-color: var(--color-pine);
+	}
+
+	.hero__snowflake--sage {
+		--snow-color: #6fae8d;
+	}
+
+	@keyframes hero-snowfall {
+		0% {
+			transform: translate3d(0, -24px, 0) rotate(0deg);
+			opacity: 0;
+		}
+		8% {
+			opacity: var(--opacity);
+		}
+		85% {
+			opacity: var(--opacity);
+		}
+		100% {
+			transform: translate3d(var(--drift), 120vh, 0) rotate(180deg);
+			opacity: 0;
+		}
 	}
 
 	.hero__grid {
@@ -189,7 +267,7 @@
 		padding: 0.4rem 1rem;
 		border-radius: 999px;
 		background: var(--color-bg-soft);
-		color: var(--color-blue-violet);
+		color: var(--color-red);
 		font-size: 0.85rem;
 		font-weight: 600;
 		margin-bottom: 1.4rem;
@@ -267,7 +345,7 @@
 	.hero__phone {
 		width: 100%;
 		height: auto;
-		filter: drop-shadow(0 30px 40px rgba(69, 100, 173, 0.28));
+		filter: drop-shadow(0 30px 40px rgba(14, 68, 51, 0.26));
 	}
 
 	/* Tarjetas flotantes */
@@ -277,7 +355,7 @@
 		align-items: center;
 		gap: 0.7rem;
 		padding: 0.8rem 1.1rem;
-		background: #fff;
+		background: var(--color-white);
 		border-radius: var(--radius-md);
 		box-shadow: var(--shadow-md);
 	}
@@ -355,6 +433,12 @@
 		.hero__chip--2 {
 			right: -4%;
 			bottom: 8%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero__snow {
+			display: none;
 		}
 	}
 </style>

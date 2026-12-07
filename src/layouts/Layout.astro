@@ -8,6 +8,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsappButton from '../components/WhatsappButton.astro';
+import ChristmasPopup from '../components/ChristmasPopup.astro';
 
 interface Props {
 	title?: string;
@@ -64,7 +65,7 @@ const schema = {
 		<meta name="twitter:card" content="summary_large_image" />
 
 		<!-- Color de la interfaz en móvil -->
-		<meta name="theme-color" content="#3F90CE" />
+		<meta name="theme-color" content="#14503C" />
 
 		<!-- Favicon -->
 		<link rel="icon" href="/favicon.ico" />
@@ -90,6 +91,9 @@ const schema = {
 
 		<!-- Botón flotante de WhatsApp, visible en toda la web -->
 		<WhatsappButton />
+
+		<!-- Felicitación navideña al cargar la página -->
+		<ChristmasPopup />
 
 		<script>
 			// Activa la clase .is-visible en los elementos .reveal

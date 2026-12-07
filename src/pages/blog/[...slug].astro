@@ -203,7 +203,7 @@ const readingTime = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length 
 	:global(.post__body a) {
 		text-decoration: underline;
 		text-underline-offset: 3px;
-		text-decoration-color: rgba(63, 144, 206, 0.4);
+		text-decoration-color: rgba(156, 57, 52, 0.4);
 		word-break: break-word;
 	}
 
@@ -236,8 +236,8 @@ const readingTime = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length 
 		overflow-x: auto;
 		padding: 1.2rem;
 		border-radius: var(--radius-md);
-		background: #12233d;
-		color: #eaf1f8;
+		background: #0c2f26;
+		color: #e8f2ea;
 		font-size: 0.88rem;
 		margin: 1.4rem 0;
 	}
@@ -263,13 +263,13 @@ const readingTime = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length 
 		font-weight: 600;
 		text-align: left;
 		padding: 0.7rem 0.9rem;
-		border: 1px solid rgba(31, 60, 100, 0.12);
+		border: 1px solid var(--color-border);
 		white-space: nowrap;
 	}
 
 	:global(.post__body td) {
 		padding: 0.7rem 0.9rem;
-		border: 1px solid rgba(31, 60, 100, 0.12);
+		border: 1px solid var(--color-border);
 		vertical-align: top;
 	}
 
@@ -279,7 +279,7 @@ const readingTime = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length 
 
 	:global(.post__body hr) {
 		border: none;
-		border-top: 1px solid rgba(31, 60, 100, 0.12);
+		border-top: 1px solid var(--color-border);
 		margin: 2rem 0;
 	}
 
@@ -290,7 +290,7 @@ const readingTime = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length 
 		gap: 0.5rem;
 		margin-top: 2.4rem;
 		padding-top: 1.6rem;
-		border-top: 1px solid rgba(31, 60, 100, 0.12);
+		border-top: 1px solid var(--color-border);
 	}
 
 	.post__tags li {
@@ -325,7 +325,7 @@ const readingTime = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).length 
 	}
 
 	.post__cta .btn--primary {
-		background: #fff;
+		background: var(--color-white);
 		color: var(--color-blue-violet);
 		box-shadow: var(--shadow-sm);
 	}
