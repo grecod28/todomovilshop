@@ -1,0 +1,434 @@
+---
+// ============================================================
+// Pop-up de felicitación navideña.
+// Se muestra una vez al cargar la página mediante <dialog>
+// (accesible, con cierre por botón, fondo y tecla Escape).
+// No añade dependencias: SVG y CSS propios.
+// ============================================================
+---
+
+<dialog
+	class="xmas-popup"
+	id="christmas-popup"
+	aria-labelledby="christmas-popup-title"
+	aria-describedby="christmas-popup-text"
+>
+	<!-- Decoración sutil: copos y estrellas -->
+	<div class="xmas-popup__decor" aria-hidden="true">
+		<svg class="xmas-popup__snow xmas-popup__snow--1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+			<path d="M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17"></path>
+			<path d="M9 4l3 2 3-2M9 20l3-2 3 2M5 9.5 8.5 11 8 7.5M19 14.5 15.5 13l.5 3.5M19 9.5 15.5 11l.5-3.5M5 14.5 8.5 13 8 16.5"></path>
+		</svg>
+		<svg class="xmas-popup__snow xmas-popup__snow--2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+			<path d="M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17"></path>
+			<path d="M9 4l3 2 3-2M9 20l3-2 3 2M5 9.5 8.5 11 8 7.5M19 14.5 15.5 13l.5 3.5M19 9.5 15.5 11l.5-3.5M5 14.5 8.5 13 8 16.5"></path>
+		</svg>
+		<span class="xmas-popup__star xmas-popup__star--1"></span>
+		<span class="xmas-popup__star xmas-popup__star--2"></span>
+		<span class="xmas-popup__star xmas-popup__star--3"></span>
+	</div>
+
+	<div class="xmas-popup__panel">
+		<!-- Botón de cierre superior, siempre visible -->
+		<button class="xmas-popup__close" type="button" data-xmas-close aria-label="Cerrar felicitación navideña">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+				<path d="M18 6 6 18M6 6l12 12"></path>
+			</svg>
+		</button>
+
+		<!-- Árbol decorativo -->
+		<span class="xmas-popup__tree" aria-hidden="true">
+			<svg viewBox="0 0 80 88" fill="none">
+				<defs>
+					<linearGradient id="xmasTreeGrad" x1="40" y1="8" x2="40" y2="76" gradientUnits="userSpaceOnUse">
+						<stop stop-color="#1f7a58"></stop>
+						<stop offset="1" stop-color="#0b4d3b"></stop>
+					</linearGradient>
+				</defs>
+				<path d="M40 8 56 34h-8l14 20h-10l16 22H46v10H34V76H12l16-22H18l14-20h-8L40 8Z" fill="url(#xmasTreeGrad)"></path>
+				<rect x="34" y="72" width="12" height="12" rx="2" fill="#8a5a33"></rect>
+				<circle cx="34" cy="40" r="2.4" fill="#d4af37"></circle>
+				<circle cx="47" cy="52" r="2.2" fill="#d4af37"></circle>
+				<circle cx="33" cy="58" r="2.3" fill="#d4af37"></circle>
+				<circle cx="44" cy="68" r="2" fill="#d4af37"></circle>
+				<path d="M40 1l1.8 5.2L47 8l-5.2 1.8L40 15l-1.8-5.2L33 8l5.2-1.8L40 1Z" fill="#d4af37"></path>
+			</svg>
+		</span>
+
+		<span class="xmas-popup__eyebrow">🎄 Felices Fiestas</span>
+
+		<h2 class="xmas-popup__title" id="christmas-popup-title">
+			¡Feliz Navidad!
+		</h2>
+
+		<p class="xmas-popup__text" id="christmas-popup-text">
+			Desde <strong>TodoMóvilShop</strong> os deseamos unas felices fiestas y un
+			próspero año nuevo. Gracias por acompañarnos un año más.
+		</p>
+
+		<button class="btn xmas-popup__button" type="button" data-xmas-close>
+			Seguir navegando
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M5 12h14"></path>
+				<path d="m12 5 7 7-7 7"></path>
+			</svg>
+		</button>
+
+		<p class="xmas-popup__signature">Rúa Santo Domingo 64 · Ourense</p>
+	</div>
+</dialog>
+
+<style>
+	/* Paleta navideña local del pop-up (autocontenida) */
+	.xmas-popup {
+		--xmas-pine: #0b4d3b;
+		--xmas-pine-deep: #07382b;
+		--xmas-red: #a8323c;
+		--xmas-gold: #c9a227;
+		--xmas-cream: #fffaf0;
+
+		width: min(500px, calc(100vw - 2rem));
+		max-width: 500px;
+		max-height: calc(100dvh - 2rem);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-lg);
+		background: transparent;
+		overflow: visible;
+		color: var(--color-text);
+	}
+
+	.xmas-popup::backdrop {
+		background: rgba(7, 24, 18, 0.55);
+		backdrop-filter: blur(3px);
+		-webkit-backdrop-filter: blur(3px);
+	}
+
+	.xmas-popup[open] {
+		animation: xmas-popup-in 0.45s var(--ease) both;
+	}
+
+	.xmas-popup[open]::backdrop {
+		animation: xmas-backdrop-in 0.35s var(--ease) both;
+	}
+
+	@keyframes xmas-popup-in {
+		from {
+			opacity: 0;
+			transform: translateY(18px) scale(0.97);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@keyframes xmas-backdrop-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	/* ---------- Panel ---------- */
+	.xmas-popup__panel {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		max-height: calc(100dvh - 2rem);
+		overflow-y: auto;
+		padding: clamp(2rem, 5vw, 2.75rem) clamp(1.4rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2rem);
+		border: 1px solid rgba(201, 162, 39, 0.38);
+		border-radius: var(--radius-lg);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.65), transparent 38%),
+			radial-gradient(120% 90% at 50% 0%, #fffdf7 0%, var(--xmas-cream) 58%, #f8efe0 100%);
+		box-shadow:
+			0 30px 70px rgba(7, 35, 26, 0.35),
+			inset 0 1px 0 rgba(255, 255, 255, 0.9);
+		text-align: center;
+	}
+
+	/* Línea superior dorada */
+	.xmas-popup__panel::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 5px;
+		border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+		background: linear-gradient(90deg, var(--xmas-pine), var(--xmas-gold) 50%, var(--xmas-red));
+	}
+
+	/* ---------- Botón de cierre superior ---------- */
+	.xmas-popup__close {
+		position: absolute;
+		top: 0.9rem;
+		right: 0.9rem;
+		display: grid;
+		place-items: center;
+		width: 38px;
+		height: 38px;
+		padding: 0;
+		border: 1px solid rgba(11, 77, 59, 0.14);
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.72);
+		color: var(--xmas-pine);
+		cursor: pointer;
+		transition:
+			background var(--speed) var(--ease),
+			color var(--speed) var(--ease),
+			transform var(--speed) var(--ease);
+	}
+
+	.xmas-popup__close:hover {
+		background: var(--xmas-pine);
+		color: #fff;
+		transform: rotate(90deg);
+	}
+
+	.xmas-popup__close svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	/* Foco coherente con la paleta del pop-up */
+	.xmas-popup :focus-visible {
+		outline-color: var(--xmas-gold);
+	}
+
+	/* ---------- Decoración ---------- */
+	.xmas-popup__decor {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		border-radius: var(--radius-lg);
+		pointer-events: none;
+	}
+
+	.xmas-popup__snow {
+		position: absolute;
+		color: var(--xmas-pine);
+		opacity: 0.1;
+	}
+
+	.xmas-popup__snow--1 {
+		width: 92px;
+		height: 92px;
+		top: -28px;
+		left: -30px;
+		transform: rotate(-12deg);
+	}
+
+	.xmas-popup__snow--2 {
+		width: 70px;
+		height: 70px;
+		bottom: 18px;
+		right: -24px;
+		transform: rotate(14deg);
+		opacity: 0.08;
+	}
+
+	.xmas-popup__star {
+		position: absolute;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--xmas-gold);
+		opacity: 0.55;
+	}
+
+	.xmas-popup__star--1 {
+		top: 24%;
+		left: 11%;
+	}
+
+	.xmas-popup__star--2 {
+		top: 16%;
+		right: 16%;
+		width: 4px;
+		height: 4px;
+		opacity: 0.4;
+	}
+
+	.xmas-popup__star--3 {
+		bottom: 19%;
+		left: 18%;
+		width: 4px;
+		height: 4px;
+		opacity: 0.35;
+	}
+
+	/* ---------- Contenido ---------- */
+	.xmas-popup__tree {
+		display: grid;
+		place-items: center;
+		width: 76px;
+		height: 84px;
+		margin-bottom: 0.9rem;
+		filter: drop-shadow(0 8px 14px rgba(11, 77, 59, 0.22));
+	}
+
+	.xmas-popup__tree svg {
+		width: 100%;
+		height: 100%;
+	}
+
+	.xmas-popup__eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-bottom: 0.65rem;
+		padding: 0.3rem 0.9rem;
+		border: 1px solid rgba(201, 162, 39, 0.35);
+		border-radius: 999px;
+		background: rgba(201, 162, 39, 0.1);
+		color: var(--xmas-red);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	.xmas-popup__title {
+		margin: 0 0 0.55rem;
+		color: var(--xmas-pine-deep);
+		font-size: clamp(1.65rem, 5vw, 2.1rem);
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.xmas-popup__text {
+		max-width: 34ch;
+		margin: 0 0 1.5rem;
+		color: var(--color-text-soft);
+		font-size: 0.97rem;
+		line-height: 1.65;
+	}
+
+	.xmas-popup__text strong {
+		color: var(--xmas-pine);
+		font-weight: 600;
+	}
+
+	/* Botón principal del pop-up */
+	.xmas-popup__button {
+		width: 100%;
+		max-width: 300px;
+		background-image: linear-gradient(120deg, var(--xmas-pine) 0%, #146c48 60%, var(--xmas-pine-deep) 100%);
+		background-size: 180% 180%;
+		background-position: 0% 50%;
+		color: #fff;
+		box-shadow: 0 10px 24px rgba(11, 77, 59, 0.28);
+	}
+
+	.xmas-popup__button:hover {
+		background-position: 100% 50%;
+		color: #fff;
+		box-shadow: 0 14px 30px rgba(11, 77, 59, 0.35);
+		transform: translateY(-2px);
+	}
+
+	.xmas-popup__button svg {
+		width: 17px;
+		height: 17px;
+	}
+
+	.xmas-popup__signature {
+		margin: 1rem 0 0;
+		color: var(--xmas-pine);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		opacity: 0.65;
+	}
+
+	/* ---------- Responsive ---------- */
+	@media (max-width: 480px) {
+		.xmas-popup {
+			width: calc(100vw - 1.5rem);
+			max-height: calc(100dvh - 1.5rem);
+		}
+
+		.xmas-popup__panel {
+			max-height: calc(100dvh - 1.5rem);
+			padding-top: 1.9rem;
+		}
+
+		.xmas-popup__tree {
+			width: 62px;
+			height: 70px;
+			margin-bottom: 0.7rem;
+		}
+
+		.xmas-popup__text {
+			font-size: 0.93rem;
+		}
+
+		.xmas-popup__button {
+			max-width: none;
+		}
+	}
+
+	/* Refuerzo de accesibilidad si el navegador no aplica la regla global */
+	@media (prefers-reduced-motion: reduce) {
+		.xmas-popup[open],
+		.xmas-popup[open]::backdrop {
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	const popup = document.getElementById('christmas-popup') as HTMLDialogElement | null;
+
+	if (popup) {
+		let lockedScroll = false;
+
+		const openPopup = () => {
+			if (popup.open) return;
+			if (typeof popup.showModal === 'function') {
+				popup.showModal();
+				// Evita el desplazamiento del fondo mientras el modal está abierto.
+				document.body.classList.add('no-scroll');
+				lockedScroll = true;
+			} else {
+				popup.setAttribute('open', '');
+			}
+		};
+
+		const closePopup = () => {
+			if (typeof popup.close === 'function') {
+				popup.close();
+			} else {
+				popup.removeAttribute('open');
+			}
+			if (lockedScroll) {
+				document.body.classList.remove('no-scroll');
+				lockedScroll = false;
+			}
+		};
+
+		document.querySelectorAll('[data-xmas-close]').forEach((button) => {
+			button.addEventListener('click', closePopup);
+		});
+
+		// Clic en el fondo del diálogo (fuera del panel) para cerrar.
+		popup.addEventListener('click', (event) => {
+			if (event.target === popup) closePopup();
+		});
+
+		// Escape y cierre nativo: libera siempre el scroll.
+		popup.addEventListener('close', () => {
+			if (lockedScroll) {
+				document.body.classList.remove('no-scroll');
+				lockedScroll = false;
+			}
+		});
+
+		// Aparece al cargar la página, en el siguiente frame de pintado.
+		requestAnimationFrame(openPopup);
+	}
+</script>
