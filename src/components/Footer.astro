@@ -5,9 +5,15 @@
 // ============================================================
 
 const year = new Date().getFullYear();
+const lights = Array.from({ length: 20 }, (_, i) => i);
 ---
 
 <footer class="footer">
+	<!-- Guirnalda navideña decorativa sobre el borde superior -->
+	<div class="footer__lights" aria-hidden="true">
+		{lights.map((i) => <span style={`--i:${i}`}></span>)}
+	</div>
+
 	<div class="container footer__grid">
 		<!-- Marca + dirección -->
 		<div class="footer__brand">
@@ -115,9 +121,95 @@ const year = new Date().getFullYear();
 
 <style>
 	.footer {
+		position: relative;
 		background: #0b2f26;
 		color: #c3d2c6;
 		padding-top: 4rem;
+	}
+
+	/* ---------- Guirnalda de luces ---------- */
+	.footer__lights {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		display: flex;
+		justify-content: space-evenly;
+		align-items: flex-start;
+		height: 24px;
+		padding: 0 1rem;
+		overflow: hidden;
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.footer__lights::before {
+		content: '';
+		position: absolute;
+		top: 4px;
+		left: 2%;
+		right: 2%;
+		height: 1px;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			rgba(255, 253, 248, 0.2) 10%,
+			rgba(255, 253, 248, 0.2) 90%,
+			transparent
+		);
+	}
+
+	.footer__lights span {
+		position: relative;
+		width: 7px;
+		height: 7px;
+		margin-top: 9px;
+		border-radius: 50%;
+		background: var(--bulb);
+		box-shadow: 0 0 8px var(--glow), 0 0 16px var(--glow);
+		animation: footer-light-twinkle 3.2s ease-in-out infinite;
+		animation-delay: calc(var(--i) * -0.23s);
+	}
+
+	.footer__lights span::before {
+		content: '';
+		position: absolute;
+		bottom: 100%;
+		left: 50%;
+		width: 1px;
+		height: 7px;
+		background: rgba(255, 253, 248, 0.18);
+	}
+
+	.footer__lights span:nth-child(3n + 1) {
+		--bulb: var(--color-gold);
+		--glow: rgba(201, 162, 39, 0.55);
+	}
+
+	.footer__lights span:nth-child(3n + 2) {
+		--bulb: #e08b80;
+		--glow: rgba(224, 139, 128, 0.5);
+	}
+
+	.footer__lights span:nth-child(3n) {
+		--bulb: #8fd3b3;
+		--glow: rgba(143, 211, 179, 0.45);
+	}
+
+	@keyframes footer-light-twinkle {
+		0%,
+		100% {
+			opacity: 0.35;
+			transform: scale(0.82);
+		}
+		45% {
+			opacity: 1;
+			transform: scale(1.1);
+		}
+		65% {
+			opacity: 0.7;
+			transform: scale(1);
+		}
 	}
 
 	.footer__grid {
@@ -279,6 +371,13 @@ const year = new Date().getFullYear();
 
 		.footer__copyright {
 			justify-items: start;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.footer__lights span {
+			animation: none;
+			opacity: 0.85;
 		}
 	}
 </style>
