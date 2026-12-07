@@ -68,9 +68,9 @@
 			<svg class="hero__phone" viewBox="0 0 420 520" role="img" aria-label="Ilustración de un teléfono móvil con la marca TodoMóvilShop">
 				<defs>
 					<linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
-						<stop offset="0" stop-color="#42A8DC"></stop>
-						<stop offset="0.55" stop-color="#3F90CE"></stop>
-						<stop offset="1" stop-color="#4564AD"></stop>
+						<stop offset="0" stop-color="#1F7A58"></stop>
+						<stop offset="0.55" stop-color="#176348"></stop>
+						<stop offset="1" stop-color="#0E4433"></stop>
 					</linearGradient>
 					<linearGradient id="tileGrad" x1="0" y1="0" x2="0" y2="1">
 						<stop offset="0" stop-color="#ffffff" stop-opacity="0.95"></stop>
@@ -96,19 +96,19 @@
 				<rect x="130" y="146" width="76" height="76" rx="18" fill="url(#tileGrad)"></rect>
 				<rect x="216" y="146" width="76" height="76" rx="18" fill="url(#tileGrad)"></rect>
 				<!-- Icono teléfono -->
-				<path d="M150 184h36M154 170h5" stroke="#3F90CE" stroke-width="3" stroke-linecap="round"></path>
+				<path d="M150 184h36M154 170h5" stroke="#9C3934" stroke-width="3" stroke-linecap="round"></path>
 				<!-- Icono carrito -->
-				<circle cx="240" cy="180" r="7" fill="none" stroke="#4564AD" stroke-width="3"></circle>
-				<path d="M244 186l9-2 6 12h-19z" stroke="#4564AD" stroke-width="3" stroke-linejoin="round"></path>
+				<circle cx="240" cy="180" r="7" fill="none" stroke="#14503C" stroke-width="3"></circle>
+				<path d="M244 186l9-2 6 12h-19z" stroke="#14503C" stroke-width="3" stroke-linejoin="round"></path>
 
 				<!-- Tarjetas de app (fila 2) -->
 				<rect x="130" y="232" width="76" height="76" rx="18" fill="url(#tileGrad)"></rect>
 				<rect x="216" y="232" width="76" height="76" rx="18" fill="url(#tileGrad)"></rect>
 				<!-- Icono llave inglesa -->
-				<path d="M158 264l6 6 8-8a9 9 0 1 1 7 3l-6 6-4-3z" stroke="#42A8DC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+				<path d="M158 264l6 6 8-8a9 9 0 1 1 7 3l-6 6-4-3z" stroke="#A98218" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
 				<!-- Icono etiqueta precio -->
-				<path d="M244 256l16 16-16 16" stroke="#3F90CE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
-				<circle cx="256" cy="272" r="3.5" fill="#3F90CE"></circle>
+				<path d="M244 256l16 16-16 16" stroke="#9C3934" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+				<circle cx="256" cy="272" r="3.5" fill="#9C3934"></circle>
 
 				<!-- Tarjeta destacada: logo T -->
 				<rect x="130" y="318" width="162" height="104" rx="20" fill="#ffffff" opacity="0.18"></rect>
@@ -148,8 +148,8 @@
 		inset: 0;
 		z-index: -1;
 		background:
-			radial-gradient(600px 400px at 85% 10%, rgba(66, 168, 220, 0.14), transparent 70%),
-			radial-gradient(500px 380px at 5% 90%, rgba(69, 100, 173, 0.12), transparent 70%);
+			radial-gradient(600px 400px at 85% 10%, rgba(201, 162, 39, 0.12), transparent 70%),
+			radial-gradient(500px 380px at 5% 90%, rgba(20, 80, 60, 0.11), transparent 70%);
 	}
 
 	.hero__blob {
@@ -162,7 +162,7 @@
 	.hero__blob--1 {
 		width: 380px;
 		height: 380px;
-		background: var(--color-cyan);
+		background: var(--color-gold);
 		top: -140px;
 		right: -100px;
 	}
@@ -170,7 +170,7 @@
 	.hero__blob--2 {
 		width: 320px;
 		height: 320px;
-		background: var(--color-blue-violet);
+		background: var(--color-pine);
 		bottom: -140px;
 		left: -120px;
 	}
@@ -189,7 +189,7 @@
 		padding: 0.4rem 1rem;
 		border-radius: 999px;
 		background: var(--color-bg-soft);
-		color: var(--color-blue-violet);
+		color: var(--color-red);
 		font-size: 0.85rem;
 		font-weight: 600;
 		margin-bottom: 1.4rem;
@@ -267,7 +267,7 @@
 	.hero__phone {
 		width: 100%;
 		height: auto;
-		filter: drop-shadow(0 30px 40px rgba(69, 100, 173, 0.28));
+		filter: drop-shadow(0 30px 40px rgba(14, 68, 51, 0.26));
 	}
 
 	/* Tarjetas flotantes */
@@ -277,7 +277,7 @@
 		align-items: center;
 		gap: 0.7rem;
 		padding: 0.8rem 1.1rem;
-		background: #fff;
+		background: var(--color-white);
 		border-radius: var(--radius-md);
 		box-shadow: var(--shadow-md);
 	}
